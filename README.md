@@ -1,13 +1,15 @@
 # MCPHub for Unraid
 
-Template Docker Manager cho [MCPHub](https://github.com/samanhappy/mcphub) trên Unraid, dùng image chính thức `samanhappy/mcphub:1.3.2`.
+[Tiếng Việt](README.vi.md)
 
-## Cài đặt
+Unraid Docker Manager template for [MCPHub](https://github.com/samanhappy/mcphub), using the official `samanhappy/mcphub:1.3.2` image.
 
-1. Tải [template mcphub.xml](https://raw.githubusercontent.com/nguyentrunghieu98/unraid-mcphub/main/templates/mcphub.xml) và đặt vào `/boot/config/plugins/dockerMan/templates-user/my-MCPHub.xml` trên Unraid.
-2. Mở **Docker → Add Container**, chọn template **MCPHub** trong mục **User templates**.
-3. Chọn **Network Type → Custom: appnet**. Mạng Docker `appnet` cần có sẵn.
-4. Giữ cổng WebUI mặc định `3001` hoặc đổi sang cổng còn trống. Bấm **Apply**.
-5. Mở **WebUI** từ menu của container và đăng nhập bằng tài khoản `admin`. Nếu để trống trường **Initial admin password**, xem mật khẩu tạo tự động trong **Logs** sau lần khởi động đầu tiên.
+## Installation
 
-Các container cùng mạng `appnet` có thể truy cập MCPHub qua `http://MCPHub:3000`. MCPHub lưu cấu hình, người dùng và thông tin xác thực trong `/mnt/user/appdata/mcphub`. Giữ thư mục này khi cập nhật hoặc cài lại container.
+1. Download the [MCPHub template](templates/mcphub.xml?raw=1) and save it as `/boot/config/plugins/dockerMan/templates-user/my-MCPHub.xml` on Unraid.
+2. Open **Docker → Add Container** and select **MCPHub** under **User templates**.
+3. Select **Network Type → Custom: appnet**. The `appnet` Docker network must already exist.
+4. Keep the default WebUI port `3001` or choose an available host port. Click **Apply**.
+5. Open **WebUI** from the container menu and sign in as `admin`. If you left **Initial admin password** blank, look for `Generated admin password` in **Logs** after the first start.
+
+Containers on `appnet` can reach MCPHub at `http://MCPHub:3000`. MCPHub stores its settings, users, and credentials in `/mnt/user/appdata/mcphub`. Keep this directory when updating or reinstalling the container.
