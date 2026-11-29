@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Container version="2">
+  <Name>MCPHub</Name>
+  <Repository>samanhappy/mcphub:1.3.2</Repository>
+  <Registry>https://hub.docker.com/r/samanhappy/mcphub</Registry>
+  <Network>appnet</Network>
+  <MyIP/>
+  <Shell>bash</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/nguyentrunghieu98/unraid-mcphub/issues</Support>
+  <Project>https://github.com/samanhappy/mcphub</Project>
+  <Overview>MCPHub connects MCP servers and exposes them through a single gateway with a web dashboard. The appnet Docker network must already exist. Sign in as admin. If you leave the initial password blank, check the container log after the first launch.</Overview>
+  <Category>AI: Network:Management Tools:</Category>
+  <WebUI>http://[IP]:[PORT:3000]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/nguyentrunghieu98/unraid-mcphub/main/templates/mcphub.xml</TemplateURL>
+  <Icon>https://raw.githubusercontent.com/samanhappy/mcphub/v1.3.2/docs/favicon.ico</Icon>
+  <ExtraParams>--security-opt=no-new-privileges:true</ExtraParams>
+  <Requires>The appnet Docker network must already exist.</Requires>
+  <Config Name="WebUI port" Target="3000" Default="3001" Mode="tcp" Description="Host port for the dashboard and MCP gateway." Type="Port" Display="always" Required="true" Mask="false">3001</Config>
+  <Config Name="AppData" Target="/app/data" Default="/mnt/user/appdata/mcphub" Mode="rw" Description="Persistent settings, users and credentials. Back up this directory." Type="Path" Display="always" Required="true" Mask="false">/mnt/user/appdata/mcphub</Config>
+  <Config Name="Initial admin password" Target="ADMIN_PASSWORD" Default="" Mode="" Description="Used when creating the first admin account. Leave blank to generate a password that appears in the container log." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+</Container>
